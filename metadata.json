@@ -1,0 +1,5 @@
+{
+  "name": "UCU Study Room Manager",
+  "description": "A comprehensive management system for university study room reservations, including attendance tracking, reports, and administrative controls.",
+  "requestFramePermissions": []
+}
