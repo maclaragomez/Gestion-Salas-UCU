@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Participante } from './types';
 import { api } from './services/api';
@@ -8,22 +7,32 @@ import { ReservationFlow } from './components/ReservationFlow';
 import { AdminPanel } from './components/AdminPanel';
 import { Reports } from './components/Reports';
 import { Button } from './components/Button';
-import { LayoutDashboard, CalendarPlus, List, Settings, FileBarChart, ChevronRight, Shield, LogOut } from 'lucide-react';
+import { LayoutDashboard, CalendarPlus, List, Settings, FileBarChart, ChevronRight, LogOut } from 'lucide-react';
 
 type View = 'dashboard' | 'new-reservation' | 'my-reservations' | 'admin' | 'reports';
 
-const UCULogo: React.FC<{ variant?: 'light' | 'dark', className?: string }> = ({ variant = 'dark', className = '' }) => (
-  <div className={`flex items-center gap-3 ${className}`}>
-    <div className={`relative flex items-center justify-center w-10 h-10 rounded-lg ${variant === 'light' ? 'bg-white text-ucu-blue' : 'bg-ucu-blue text-white'}`}>
-       <Shield size={24} strokeWidth={2.5} />
-       <span className="absolute -bottom-1 -right-1 text-[10px] font-bold bg-ucu-red text-white px-1 rounded-sm leading-none">U</span>
+const UCULogo: React.FC<{ variant?: 'light' | 'dark', className?: string }> = ({ variant = 'dark', className = '' }) => {
+  const textColor = variant === 'light' ? 'text-white' : 'text-ucu-blue';
+  const subTextColor = variant === 'light' ? 'text-blue-200' : 'text-gray-500';
+  const shieldBg = variant === 'light' ? 'fill-white' : 'fill-[#002855]';
+  const crossFill = variant === 'light' ? 'fill-[#002855]' : 'fill-white';
+
+  return (
+    <div className={`flex items-center gap-3 ${className}`}>
+      <svg width="42" height="42" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        {/* Escudo Base */}
+        <path d="M50 95C50 95 90 80 90 50V15H10V50C10 80 50 95 50 95Z" className={shieldBg}/>
+        {/* Cruz */}
+        <path d="M42 25H58V40H73V56H58V75H42V56H27V40H42V25Z" className={crossFill}/>
+      </svg>
+      
+      <div className="leading-tight flex flex-col justify-center">
+        <span className={`block font-heading font-bold text-xl tracking-tight leading-none ${textColor}`}>UCU</span>
+        <span className={`block text-[10px] font-semibold uppercase tracking-widest leading-none mt-0.5 ${subTextColor}`}>Universidad Católica</span>
+      </div>
     </div>
-    <div className="leading-none">
-      <span className={`block font-heading font-bold text-xl tracking-tight ${variant === 'light' ? 'text-white' : 'text-ucu-blue'}`}>UCU</span>
-      <span className={`block text-[9px] font-medium uppercase tracking-widest ${variant === 'light' ? 'text-blue-200' : 'text-gray-500'}`}>Uruguay</span>
-    </div>
-  </div>
-);
+  );
+};
 
 const App: React.FC = () => {
   const [currentUser, setCurrentUser] = useState<Participante | null>(null);
@@ -68,7 +77,7 @@ const App: React.FC = () => {
                         Tu espacio de estudio,<br/> asegurado.
                     </h1>
                     <p className="text-blue-100 font-light text-lg leading-relaxed">
-                        Gestiona tus reservas de salas de manera rápida y sencilla a través del Portal UCU.
+                        Gestiona tus reservas de salas de manera rápida y sencilla a través del Portal de Autogestión.
                     </p>
                 </div>
              </div>
